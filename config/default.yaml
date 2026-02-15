@@ -1,0 +1,37 @@
+# Accelerated Inference Pipeline - Default Configuration
+# See README.md for details on each parameter.
+
+# Task to run. Full list of supported tasks:
+#   text-classification, sentiment-analysis, token-classification, ner,
+#   question-answering, fill-mask, summarization, translation, text-generation,
+#   text2text-generation, feature-extraction, audio-classification,
+#   automatic-speech-recognition, image-classification, object-detection,
+#   image-segmentation, zero-shot-classification, zero-shot-image-classification,
+#   image-to-text, depth-estimation, visual-question-answering,
+#   document-question-answering, image-text-to-text, mask-generation
+task: "text-classification"
+
+# Hugging Face model identifier or local path.
+model: "distilbert-base-uncased-finetuned-sst-2-english"
+
+# Accelerator backend: "ort" (ONNX Runtime), "ov" (OpenVINO), "ipex" (Intel IPEX).
+# Set to null for automatic detection based on installed packages.
+accelerator: null
+
+# Device placement: "cpu", "cuda", "cuda:0", etc.
+device: "cpu"
+
+# Precision: "auto", "float32", "float16", "bfloat16"
+torch_dtype: "auto"
+
+# Whether to use a fast tokenizer.
+use_fast: true
+
+# Allow custom model code from the Hub.
+trust_remote_code: false
+
+# Example inputs to run inference on (used by the run script).
+inputs:
+  - "This movie was absolutely fantastic!"
+  - "I did not enjoy this film at all."
+  - "The acting was decent but the plot was confusing."

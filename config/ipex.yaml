@@ -1,0 +1,14 @@
+# Intel IPEX backend configuration
+# Requires: pip install optimum-intel[ipex]
+
+task: "text-classification"
+model: "distilbert-base-uncased-finetuned-sst-2-english"
+accelerator: "ipex"
+device: "cpu"
+torch_dtype: "auto"
+use_fast: true
+trust_remote_code: false
+
+inputs:
+  - "IPEX extends PyTorch with Intel-specific optimizations."
+  - "This is a test sentence for the IPEX backend."

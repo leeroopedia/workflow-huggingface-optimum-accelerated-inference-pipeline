@@ -1,0 +1,14 @@
+# OpenVINO backend configuration
+# Requires: pip install optimum-intel[openvino]
+
+task: "text-classification"
+model: "distilbert-base-uncased-finetuned-sst-2-english"
+accelerator: "ov"
+device: "cpu"
+torch_dtype: "auto"
+use_fast: true
+trust_remote_code: false
+
+inputs:
+  - "OpenVINO optimizes inference on Intel hardware."
+  - "This is a test sentence for the OpenVINO backend."

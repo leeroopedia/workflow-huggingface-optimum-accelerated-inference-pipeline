@@ -1,0 +1,15 @@
+# ONNX Runtime backend configuration
+# Requires: pip install optimum-onnx[onnxruntime]
+# For GPU:  pip install optimum-onnx[onnxruntime-gpu]
+
+task: "text-classification"
+model: "distilbert-base-uncased-finetuned-sst-2-english"
+accelerator: "ort"
+device: "cpu"
+torch_dtype: "auto"
+use_fast: true
+trust_remote_code: false
+
+inputs:
+  - "ONNX Runtime provides great inference performance."
+  - "This is a test sentence for the ORT backend."
